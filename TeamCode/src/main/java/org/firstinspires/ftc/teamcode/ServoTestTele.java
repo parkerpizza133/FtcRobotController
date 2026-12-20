@@ -22,6 +22,7 @@ public class ServoTestTele extends LinearOpMode {
 
         telemetry.setMsTransmissionInterval(11);
         limelight.pipelineSwitch(4);
+        limelight.setPollRateHz(100);
         limelight.start();
 
         servo.setPosition(0);
@@ -33,8 +34,11 @@ public class ServoTestTele extends LinearOpMode {
                     Pose3D botpose = result.getBotpose();
                     telemetry.addData("tx", result.getTx());
                     telemetry.addData("ty", result.getTy());
+                    telemetry.addData("Target Area",result.getTa());
                     telemetry.addData("Bot position", botpose.toString());
                 }
+            }else{
+                telemetry.addData("limelight: ","No target");
             }
 
             telemetry.addData("servo position",servo.getPosition());
